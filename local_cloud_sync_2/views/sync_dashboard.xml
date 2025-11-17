@@ -1,0 +1,47 @@
+<odoo>
+    <record id="view_sync_log_tree" model="ir.ui.view">
+        <field name="name">sync.log.tree</field>
+        <field name="model">sync.log</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="model"/>
+                <field name="sale_order"/>
+                <field name="record_id"/>
+                <field name="operation"/>
+                <field name="status"/>
+                <field name="sync_time"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_sync_log_form" model="ir.ui.view">
+        <field name="name">sync.log.form</field>
+        <field name="model">sync.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="model"/>
+                        <field name="sale_order"/>
+
+                        <field name="record_id"/>
+                        <field name="operation"/>
+                        <field name="status"/>
+                        <field name="sync_time"/>
+                        <field name="payload"/>
+                        <field name="error_message"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sync_log" model="ir.actions.act_window">
+        <field name="name">Sync Logs</field>
+        <field name="res_model">sync.log</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_sync_root" name="Sync Engine" sequence="10"/>
+    <menuitem id="menu_sync_log" name="Sync Logs" parent="menu_sync_root" action="action_sync_log"/>
+</odoo>
